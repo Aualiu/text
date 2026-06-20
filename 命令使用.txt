@@ -25,6 +25,10 @@ git config user.email
 上传版本
 git add .
 git commit -m "第一次提交"
+--amend 覆盖上一次提交，不会新增版本号
+git commit --amend
+改版本名称
+git commit --amend -m "这里写新的版本备注"
 
 查看提交记录验证
 # 完整日志
