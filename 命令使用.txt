@@ -79,3 +79,16 @@ git reset --hard 9572764
 ⚠️ 警告：
 工作区未保存的修改、暂存区内容全部清空，无法找回
 如果已经 push 到远程，不要直接 hard 回退推送，会破坏他人仓库
+
+绑定远程仓库：
+git remote add origin https://github.com/Aualiu/text.git
+
+查看远程验证：
+git remote -v
+查看远程分支列表
+git branch -r
+
+推送本地 main 分支到远程 origin 的 main 分支：
+第一次推送必须加 -u，后续直接 git push 即可，不用再加参数
+git push -u origin main
+
