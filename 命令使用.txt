@@ -1,0 +1,75 @@
+首先初始化文件夹
+git init 
+
+
+再添加guithub账号
+1全局设置：
+git config --global user.name "新名字"
+git config --global user.email "新邮箱@xxx.com"
+
+ 2只修改当前这个仓库的用户名邮箱（不影响其他项目）：
+git config user.name "仓库专用名"
+git config user.email "仓库专用邮箱"
+
+# 查看配置
+git config --list
+
+我的是
+user.name=Aualiu
+user.email=3195646143@qq.com
+
+单独查看
+git config user.name
+git config user.email
+
+上传版本
+git add .
+git commit -m "第一次提交"
+
+查看提交记录验证
+# 完整日志
+git log
+# 简洁单行日志
+git log --oneline
+
+创建分支
+git branch 分支名
+
+查看分支
+没有版本
+git branch
+有版本
+git branch -v
+
+切换分支
+git checkout 分支名
+git switch 分支名
+可以看看区别
+
+把指定的分支合并到当前分支上
+git merge 需要合并的分支名
+
+一、soft 软回退（保留代码，撤销 commit，文件还在暂存区）
+适用：提交写错注释、漏加文件，想重新 commit
+bash
+运行
+git reset --soft 9572764
+效果：
+回到该版本提交记录
+修改的文件还在暂存区，直接重新 git commit 即可
+二、mixed 混合回退（默认，保留代码，取消暂存）
+不加参数就是 mixed，最常用：
+bash
+运行
+git reset 9572764
+效果：
+撤销 commit
+文件修改保留，但退出暂存区，需要重新 git add
+三、hard 硬回退（彻底删除所有改动，谨慎！）
+适用：代码彻底写崩，完全丢弃当前所有修改，还原成目标版本原样
+bash
+运行
+git reset --hard 9572764
+⚠️ 警告：
+工作区未保存的修改、暂存区内容全部清空，无法找回
+如果已经 push 到远程，不要直接 hard 回退推送，会破坏他人仓库
