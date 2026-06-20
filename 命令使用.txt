@@ -34,6 +34,8 @@ git log --oneline
 
 创建分支
 git branch 分支名
+强制改名
+git branch -M main
 
 查看分支
 没有版本
